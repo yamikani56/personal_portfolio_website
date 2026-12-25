@@ -3,6 +3,9 @@
   "name": "personal-portfolio-website",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-25",
+  "build": {
+    "command": "npm run build"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
