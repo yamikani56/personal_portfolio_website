@@ -1,16 +1,41 @@
-# React + Vite
+# Personal portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React/Vite portfolio is deployed as a Cloudflare Worker. CV requests are
+sent through Brevo; the PDF is kept in a private Cloudflare R2 bucket and is
+not included in Git or the public site assets.
 
-Currently, two official plugins are available:
+## CV email setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. In Brevo, verify a sender email address and create an API key.
+2. In Cloudflare, create the R2 bucket `yamikani-portfolio-cv`.
+3. Upload the CV to that bucket as `Yamikani-Mnenula-CV.pdf` with the
+   `application/pdf` content type:
 
-## React Compiler
+   ```sh
+   npx wrangler r2 object put yamikani-portfolio-cv/Yamikani-Mnenula-CV.pdf \
+     --file=public/Yamikani-Mnenula-CV.pdf \
+     --content-type=application/pdf \
+     --remote
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. In the Worker settings, add `BREVO_API_KEY` as a secret. Set
+   `BREVO_SENDER_EMAIL` to the verified sender and optionally set
+   `BREVO_SENDER_NAME`.
+5. Deploy the Worker. The R2 binding is configured in `wrangler.jsonc`.
 
-## Expanding the ESLint configuration
+Keep the PDF at `public/Yamikani-Mnenula-CV.pdf` locally for R2 uploads; it is
+ignored by Git and removed from `dist` after each build. Never put the Brevo
+API key in frontend code or commit it.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local development
+
+Copy `.dev.vars.example` to `.dev.vars` and set local Brevo values there.
+Upload the local PDF to Wrangler's local R2 storage, then run the Worker:
+
+```sh
+npx wrangler r2 object put yamikani-portfolio-cv/Yamikani-Mnenula-CV.pdf \
+  --file=public/Yamikani-Mnenula-CV.pdf \
+  --content-type=application/pdf \
+  --local
+npm run dev:worker
+```

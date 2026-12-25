@@ -1,12 +1,12 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
-import { ArrowUpRight, FileText, Mail, MapPin, Send } from "lucide-react";
-
-const emailJsConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-};
+import {
+  ArrowUpRight,
+  Check,
+  FileText,
+  Mail,
+  MapPin,
+  Send,
+} from "lucide-react";
 
 export default function HeroSection() {
   const [isCvFormOpen, setIsCvFormOpen] = useState(false);
@@ -17,42 +17,32 @@ export default function HeroSection() {
   const handleCvRequest = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const formData = new FormData(form);
+    const email = String(formData.get("email") ?? "").trim();
+
     setCvRequestError("");
     setCvRequestSuccess("");
-
-    if (
-      !emailJsConfig.serviceId ||
-      !emailJsConfig.templateId ||
-      !emailJsConfig.publicKey
-    ) {
-      setCvRequestError(
-        "CV email delivery is not set up yet. Please email me directly for now.",
-      );
-      return;
-    }
-
-    const formData = new FormData(form);
-    const recipientEmail = String(formData.get("email") ?? "").trim();
-
     setIsCvSending(true);
+
     try {
-      await emailjs.send(
-        emailJsConfig.serviceId,
-        emailJsConfig.templateId,
-        {
-          to_email: recipientEmail,
-        },
-        {
-          publicKey: emailJsConfig.publicKey,
-          blockHeadless: true,
-          limitRate: { id: "portfolio-cv-request", throttle: 10000 },
-        },
-      );
+      const response = await fetch("/api/cv-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "The CV email could not be sent.");
+      }
+
       setCvRequestSuccess("Your CV has been sent to your email.");
       form.reset();
-    } catch {
+    } catch (error) {
       setCvRequestError(
-        "We couldn't send the CV right now. Please try again later or email me directly.",
+        error instanceof Error
+          ? error.message
+          : "The CV email could not be sent due to an unexpected error.",
       );
     } finally {
       setIsCvSending(false);
@@ -138,14 +128,28 @@ export default function HeroSection() {
               <button
                 type="submit"
                 disabled={isCvSending}
-                className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-medium text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60"
+                aria-busy={isCvSending}
+                className={`cv-send-button inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-medium text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-70 ${
+                  isCvSending ? "is-sending" : ""
+                } ${cvRequestSuccess ? "is-sent" : ""}`}
               >
-                <Send size={16} aria-hidden="true" />
-                {isCvSending ? "Sending..." : "Email me the CV"}
+                <span className="cv-send-button__plane" aria-hidden="true">
+                  <Send size={16} />
+                </span>
+                <span className="cv-send-button__label" aria-live="polite">
+                  {isCvSending
+                    ? "Sending..."
+                    : cvRequestSuccess
+                      ? "Sent!"
+                      : "Email me the CV"}
+                </span>
+                <span className="cv-send-button__check" aria-hidden="true">
+                  <Check size={16} />
+                </span>
               </button>
             </div>
             <p className="mt-3 text-xs leading-5 text-white/45">
-              Your email is sent to EmailJS to deliver the CV; this website
+              Your email is sent to Brevo to deliver the CV; this website
               doesn’t save it in its database.
             </p>
             {cvRequestError && (

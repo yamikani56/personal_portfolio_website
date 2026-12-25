@@ -10,9 +10,12 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.wrangler/
 *.local
 .env*
 !.env.example
+.dev.vars*
+!.dev.vars.example
 public/music/
 public/Yamikani-Mnenula-CV.pdf
 
