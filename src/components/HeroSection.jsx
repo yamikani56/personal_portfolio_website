@@ -1,6 +1,64 @@
-import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
+import { ArrowUpRight, FileText, Mail, MapPin, Send } from "lucide-react";
+
+const emailJsConfig = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+};
 
 export default function HeroSection() {
+  const [isCvFormOpen, setIsCvFormOpen] = useState(false);
+  const [isCvSending, setIsCvSending] = useState(false);
+  const [cvRequestError, setCvRequestError] = useState("");
+  const [cvRequestSuccess, setCvRequestSuccess] = useState("");
+
+  const handleCvRequest = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setCvRequestError("");
+    setCvRequestSuccess("");
+
+    if (
+      !emailJsConfig.serviceId ||
+      !emailJsConfig.templateId ||
+      !emailJsConfig.publicKey
+    ) {
+      setCvRequestError(
+        "CV email delivery is not set up yet. Please email me directly for now.",
+      );
+      return;
+    }
+
+    const formData = new FormData(form);
+    const recipientEmail = String(formData.get("email") ?? "").trim();
+
+    setIsCvSending(true);
+    try {
+      await emailjs.send(
+        emailJsConfig.serviceId,
+        emailJsConfig.templateId,
+        {
+          to_email: recipientEmail,
+        },
+        {
+          publicKey: emailJsConfig.publicKey,
+          blockHeadless: true,
+          limitRate: { id: "portfolio-cv-request", throttle: 10000 },
+        },
+      );
+      setCvRequestSuccess("Your CV has been sent to your email.");
+      form.reset();
+    } catch {
+      setCvRequestError(
+        "We couldn't send the CV right now. Please try again later or email me directly.",
+      );
+    } finally {
+      setIsCvSending(false);
+    }
+  };
+
   return (
     <section
       id="home"
@@ -38,15 +96,70 @@ export default function HeroSection() {
             View my work
             <ArrowUpRight size={18} />
           </a>
-          <a
-            href="/Yamikani-Mnenula-CV.pdf"
-            download="Yamikani-Mnenula-CV.pdf"
+          <button
+            type="button"
+            aria-expanded={isCvFormOpen}
+            aria-controls="cv-request-form"
+            onClick={() => {
+              setIsCvFormOpen((open) => !open);
+              setCvRequestError("");
+              setCvRequestSuccess("");
+            }}
             className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-medium text-white transition hover:border-lime-400/50 hover:bg-lime-400/10 hover:text-lime-300"
           >
-            Download CV
-            <Download size={18} />
-          </a>
+            Request my CV
+            <FileText size={18} aria-hidden="true" />
+          </button>
         </div>
+
+        {isCvFormOpen && (
+          <form
+            id="cv-request-form"
+            onSubmit={handleCvRequest}
+            className="mt-5 max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+          >
+            <label
+              htmlFor="cv-request-email"
+              className="block text-sm font-medium text-white/80"
+            >
+              Email address
+            </label>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <input
+                id="cv-request-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={254}
+                placeholder="you@example.com"
+                className="min-w-0 flex-1 rounded-full border border-white/15 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-lime-400/50"
+              />
+              <button
+                type="submit"
+                disabled={isCvSending}
+                className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-medium text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-60"
+              >
+                <Send size={16} aria-hidden="true" />
+                {isCvSending ? "Sending..." : "Email me the CV"}
+              </button>
+            </div>
+            <p className="mt-3 text-xs leading-5 text-white/45">
+              Your email is sent to EmailJS to deliver the CV; this website
+              doesn’t save it in its database.
+            </p>
+            {cvRequestError && (
+              <p className="mt-3 text-sm text-rose-300" role="alert">
+                {cvRequestError}
+              </p>
+            )}
+            {cvRequestSuccess && (
+              <p className="mt-3 text-sm text-lime-300" role="status">
+                {cvRequestSuccess}
+              </p>
+            )}
+          </form>
+        )}
 
         <a
           href="mailto:yamikanijohnmnenula@gmail.com"
