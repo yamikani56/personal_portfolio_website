@@ -21,12 +21,13 @@ export default function AboutSection() {
         <div className="space-y-5 leading-7 text-white/60">
           <p>
             I’m Yamikani Mnenula, a developer who enjoys turning ideas into
-            useful, easy to use digital experiences.
+            useful, easy to use digital experiences & solutions.
           </p>
           <p>
             I’m passionate in building projects, learning modern web
             technologies, and paying attention to the details that make a
-            website, mobile & native desktop apps feel good to use.
+            website, mobile & native desktop apps not only feel good to use but
+            solve real world problem.
           </p>
 
           <a

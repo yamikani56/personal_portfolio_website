@@ -4,8 +4,9 @@ import { supabaseClient } from "../supabase.js";
 
 export default function FeedbackSection() {
   const [feedbackItems, setFeedbackItems] = useState([]);
-  const [isFeedbackLoading, setIsFeedbackLoading] =
-    useState(Boolean(supabaseClient));
+  const [isFeedbackLoading, setIsFeedbackLoading] = useState(
+    Boolean(supabaseClient),
+  );
   const [isFeedbackSubmitting, setIsFeedbackSubmitting] = useState(false);
   const [feedbackComment, setFeedbackComment] = useState("");
   const [feedbackRating, setFeedbackRating] = useState(5);
@@ -111,7 +112,7 @@ export default function FeedbackSection() {
           onSubmit={submitFeedback}
           className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8"
         >
-          <h3 className="text-lg font-semibold">Leave feedback</h3>
+          <h3 className="text-lg font-semibold">Leave a comment</h3>
           {!supabaseClient && (
             <p
               className="mt-4 rounded-xl border border-amber-300/20 bg-amber-300/[0.06] p-4 text-sm leading-6 text-amber-100/80"
