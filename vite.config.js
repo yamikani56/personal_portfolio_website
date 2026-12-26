@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -9,4 +10,17 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      input: {
+        index: fileURLToPath(new URL("./index.html", import.meta.url)),
+        "project showcase sites/nthambi micro credit/index": fileURLToPath(
+          new URL(
+            "./project showcase sites/nthambi micro credit/index.html",
+            import.meta.url,
+          ),
+        ),
+      },
+    },
+  },
 });

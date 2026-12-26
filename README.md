@@ -56,6 +56,9 @@ Run `npm run dev` for the Vite development server or `npm run dev:worker` to
 test the Worker. Wrangler runs `npm run build` before deployment. Deploy with
 `npx wrangler deploy`.
 
+The Nthambi demonstration site at `project showcase sites/nthambi micro credit/`
+is included in the Vite build and is linked from the Nthambi project card.
+
 The portal is at `/cv-admin`; only Supabase users listed in
 `cv_download_admins` can see request records. The public request endpoint uses
 a Cloudflare rate limit and writes records through the server-side service

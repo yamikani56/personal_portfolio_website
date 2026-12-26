@@ -134,6 +134,8 @@ Prism.languages.csharp = Prism.languages.extend("clike", {
 export const projects = [
   {
     title: "Nthambi Microfinance App",
+    status: "Complete",
+    href: "/project%20showcase%20sites/nthambi%20micro%20credit/index.html",
     description:
       "A cross-platform microfinance management application built with React Native and Supabase. It enables loan officers to register borrowers, create and track loans, manage collateral and guarantors, record repayments, and generate portfolio reports. The system includes role-based administrator access, secure private document storage, payment approval workflows, overdue penalties, bilingual support, and Excel exports for financial reporting.",
     technologies: [
@@ -146,6 +148,7 @@ export const projects = [
   },
   {
     title: "Youth Mentor",
+    status: "In progress",
     description:
       "An offline-first mobile platform built to support agricultural communities and microfinance operations in Malawi. It enables staff to manage farmer profiles, loans, repayments, guarantors, collateral, and financial records reliably with limited or no internet connectivity. Built with React Native and SQLite for a responsive, low-data mobile experience, its modular architecture allows future integration of weather, soil analysis, seed quality, and agricultural advisory features.",
     technologies: [

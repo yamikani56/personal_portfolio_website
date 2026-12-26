@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F8FAFC">
+    <meta
+      name="description"
+      content="Explore Nthambi Microcredit loan options and estimate repayments using a rate confirmed by our team."
+      data-i18n-content="page.description"
+    >
+    <title data-i18n="page.title">Nthambi Microcredit | Finance for your next step</title>
+    <link rel="icon" href="assets/brand-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles/site.css">
+    <script type="module" src="scripts/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="accessibility.skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="Nthambi Microcredit home" data-i18n-aria="brand.home">
+          <img src="assets/brand-mark.svg" width="36" height="36" alt="">
+          <span class="brand-copy">
+            <span class="brand-name">Nthambi</span>
+            <span class="brand-subtitle">Microcredit</span>
+          </span>
+        </a>
+
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation" data-i18n-aria="nav.label">
+          <a href="#home" data-i18n="nav.home">Home</a>
+          <a href="#loan-calculator" data-i18n="nav.calculator">Loan calculator</a>
+          <a href="#get-approved" data-i18n="nav.getReady">Get ready</a>
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#fees" data-i18n="nav.fees">Fees</a>
+          <a class="button button-small nav-cta" href="#services"><span data-i18n="nav.exploreLoans">Explore loans</span> <span aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme"
+          >
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">Dark</span>
+          </button>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            data-i18n-aria="menu.open"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            data-menu-toggle
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.kicker">Your financial backup</span></p>
+            <h1><span data-i18n="hero.titleLead">Credit for your</span> <span data-i18n="hero.titleAccent">next chapter.</span></h1>
+            <p class="hero-description" data-i18n="hero.description">
+              Straightforward loan options for urgent needs, personal goals, and
+              growing businesses. Start with a plan you understand.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#services">
+                <span data-i18n="nav.exploreLoans">Explore loan options</span> <span class="button-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href="#loan-calculator">
+                <span data-i18n="hero.estimate">Estimate a repayment</span> <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p class="hero-footnote" data-i18n="hero.footnote">
+              Interest rates are confirmed for each application by the Nthambi team.
+            </p>
+
+            <div class="hero-facts" aria-label="Loan term highlights" data-i18n-aria="hero.factsLabel">
+              <div><strong data-i18n="terms.30days">30 days</strong><span data-i18n="hero.emergencyTerm">Emergency loan term</span></div>
+              <div><strong data-i18n="terms.3months">3 months</strong><span data-i18n="hero.longerTerms">Maziko and Business terms</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art" role="img" aria-label="Illustration of a Nthambi loan plan" data-i18n-aria="hero.illustration">
+            <div class="art-orbit art-orbit-one"></div>
+            <div class="art-orbit art-orbit-two"></div>
+            <div class="art-sun"></div>
+            <span class="art-leaf art-leaf-one"></span>
+            <span class="art-leaf art-leaf-two"></span>
+
+            <div class="art-card">
+              <div class="art-card-header">
+                <span class="art-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 18.5 9.2 13l3.4 3.3L20 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14.8 8.5H20V14M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span data-i18n="art.builtAroundPlans">Built around your plans</span>
+                <span class="art-card-menu" aria-hidden="true">···</span>
+              </div>
+              <p class="art-card-label" data-i18n="art.clearWayForward">A clear way forward</p>
+              <h2 data-i18n="art.chooseLoan">Choose a loan that fits the goal.</h2>
+              <div class="art-loan-row">
+                <span class="art-loan-icon" aria-hidden="true">↗</span>
+                <span><strong data-i18n="loan.emergency">Emergency</strong><small data-i18n="loan.shortTerm">Short-term support</small></span>
+                <span class="art-loan-term">30D</span>
+              </div>
+              <div class="art-loan-row">
+                <span class="art-loan-icon art-loan-icon-orange" aria-hidden="true">⌂</span>
+                <span><strong>Maziko</strong><small data-i18n="loan.personalOrGroup">Personal or group</small></span>
+                <span class="art-loan-term">3M</span>
+              </div>
+              <div class="art-card-footer">
+                <span class="footer-spark" aria-hidden="true">✳</span>
+                <span data-i18n="art.reviewTerms">Review the terms before you decide</span>
+              </div>
+            </div>
+
+            <div class="floating-note">
+              <span class="floating-note-icon" aria-hidden="true">MWK</span>
+              <span><strong data-i18n="art.planClearly">Your plan, clearly</strong><small data-i18n="art.termsReviewed">Repayment terms reviewed with you</small></span>
+            </div>
+            <span class="art-caption">Nthambi Microcredit</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="value-strip" aria-label="Loan term highlights" data-i18n-aria="hero.factsLabel">
+        <div class="container value-grid">
+          <div class="value-item"><span class="value-icon" aria-hidden="true">01</span><span data-i18n="facts.individual">Individual loan options</span></div>
+          <div class="value-item"><span class="value-icon" aria-hidden="true">02</span><span data-i18n="facts.group">Group lending options</span></div>
+          <div class="value-item"><span class="value-icon" aria-hidden="true">03</span><span data-i18n="facts.repayment">Repayment plans in MWK</span></div>
+        </div>
+      </section>
+
+      <section class="section app-download-section" id="download">
+        <div class="container app-download-layout">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="download.kicker">Get the app</span></p>
+            <h2 data-i18n="download.title">Take Nthambi with you.</h2>
+            <p class="app-download-description" data-i18n="download.description">
+              Download the Android app bundle from Expo. The iOS app is coming soon.
+            </p>
+          </div>
+          <div class="app-download-actions">
+            <a
+              class="button button-primary"
+              href="https://expo.dev/artifacts/eas/3Z57fuDq4-ropR1mitHUlbJ768769gGTECnTmvsjrHo.aab"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-i18n="download.android">Download for Android (AAB)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <button class="button ios-coming-soon" type="button" disabled>
+              <span data-i18n="download.ios">iOS — coming soon</span>
+            </button>
+            <p class="app-download-note" data-i18n="download.note">
+              This is an Android App Bundle (AAB), not an installable APK. It must be published through Google Play or converted into installable APKs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section calculator-section" id="loan-calculator">
+        <div class="container calculator-layout">
+          <div class="calculator-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="calculator.kicker">Plan with clarity</span></p>
+            <h2 data-i18n="calculator.title">Estimate your loan repayments.</h2>
+            <p data-i18n="calculator.description">
+              Enter an amount and the interest rate shared by the Nthambi team to
+              see an example based on the app’s repayment calculation.
+            </p>
+            <div class="calculator-note">
+              <span aria-hidden="true">ⓘ</span>
+              <p data-i18n="calculator.note">This is an estimate, not an offer. Your final rate, dates, and amounts are confirmed in your loan agreement.</p>
+            </div>
+          </div>
+
+          <div class="calculator-card">
+            <div class="calculator-card-heading">
+              <span class="calculator-card-icon" aria-hidden="true">MWK</span>
+              <div>
+                <h3 data-i18n="calculator.cardTitle">Loan repayment estimate</h3>
+                <p data-i18n="calculator.rateHint">Use the rate provided for your application</p>
+              </div>
+            </div>
+            <form id="loan-calculator-form" novalidate>
+              <label class="field">
+                <span data-i18n="calculator.loanType">Loan type</span>
+                <select id="loan-type" name="loanType">
+                  <option value="EMERGENCY" data-i18n="calculator.emergencyOption">Emergency · 30 days</option>
+                  <option value="MAZIKO" data-i18n="calculator.mazikoOption">Maziko · 3 months</option>
+                  <option value="BUSINESS" data-i18n="calculator.businessOption">Business · 3 months</option>
+                </select>
+              </label>
+              <div class="field-row">
+                <label class="field">
+                  <span><span data-i18n="calculator.amount">Loan amount</span> <small>(MWK)</small></span>
+                  <input
+                    id="principal"
+                    name="principal"
+                    type="number"
+                    min="1"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="e.g. 100,000"
+                    data-i18n-placeholder="calculator.amountPlaceholder"
+                    required
+                  >
+                </label>
+                <label class="field">
+                  <span><span data-i18n="calculator.interestRate">Interest rate</span> <small>(%)</small></span>
+                  <input
+                    id="interest-rate"
+                    name="interestRate"
+                    type="number"
+                    min="0.01"
+                    max="999.99"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="From your team"
+                    data-i18n-placeholder="calculator.ratePlaceholder"
+                    required
+                  >
+                </label>
+              </div>
+              <button class="button button-primary calculate-button" type="submit">
+                <span data-i18n="calculator.calculate">Calculate estimate</span> <span aria-hidden="true">→</span>
+              </button>
+              <p class="form-message" id="calculator-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <section class="calculator-result" id="calculator-result" aria-live="polite" hidden>
+              <p class="result-eyebrow" data-i18n="calculator.illustrative">Illustrative estimate</p>
+              <p class="result-total" id="result-total"></p>
+              <dl class="result-breakdown">
+                <div><dt data-i18n="calculator.principal">Principal</dt><dd id="result-principal"></dd></div>
+                <div><dt data-i18n="calculator.estimatedInterest">Estimated interest</dt><dd id="result-interest"></dd></div>
+              </dl>
+              <p class="installment-heading" data-i18n="calculator.schedule">Estimated repayment schedule</p>
+              <ol class="installment-list" id="installment-list"></ol>
+              <p class="result-disclaimer" data-i18n="calculator.resultDisclaimer">Actual terms and due dates are confirmed by Nthambi staff.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section steps-section" id="get-approved">
+        <div class="container">
+          <div class="section-heading section-heading-centered">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="steps.kicker">Your next steps</span></p>
+            <h2 data-i18n="steps.title">Get ready in three simple steps.</h2>
+            <p data-i18n="steps.intro">Take time to understand the loan and the repayment plan before you decide.</p>
+          </div>
+          <ol class="steps-grid">
+            <li class="step-card">
+              <span class="step-number">01</span>
+              <span class="step-icon" aria-hidden="true">⌕</span>
+              <h3 data-i18n="steps.chooseTitle">Choose your loan</h3>
+              <p data-i18n="steps.chooseText">Explore emergency, Maziko, and Business options for individuals or groups.</p>
+            </li>
+            <li class="step-card">
+              <span class="step-number">02</span>
+              <span class="step-icon step-icon-orange" aria-hidden="true">↗</span>
+              <h3 data-i18n="steps.reviewTitle">Review your terms</h3>
+              <p data-i18n="steps.reviewText">Ask the Nthambi team about your rate, guarantor requirements, due dates, and total to repay.</p>
+            </li>
+            <li class="step-card">
+              <span class="step-number">03</span>
+              <span class="step-icon step-icon-purple" aria-hidden="true">✓</span>
+              <h3 data-i18n="steps.agreeTitle">Agree on a plan</h3>
+              <p data-i18n="steps.agreeText">Proceed only when you understand the schedule and terms in your loan agreement.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section services-section" id="services">
+        <div class="container">
+          <div class="section-heading services-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="services.kicker">Loan options</span></p>
+              <h2 data-i18n="services.title">Find support for what matters.</h2>
+            </div>
+            <p class="section-intro" data-i18n="services.intro">
+              Explore the main products. Rates are set for each application, so ask
+              the team to explain your offer before accepting.
+            </p>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card service-card-featured">
+              <div class="service-icon service-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v18M5.6 6.3C6.6 4.8 8.3 4 10.2 4c2.2 0 3.8 1.1 3.8 2.8 0 4.2-8 2.1-8 6.7 0 1.8 1.8 3.1 4.3 3.1 2 0 3.7-.8 4.9-2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="service-kicker" data-i18n="services.emergencyKicker">SHORT-TERM SUPPORT</span>
+              <h3 data-i18n="loan.emergencyLoan">Emergency loan</h3>
+              <p data-i18n="services.emergencyDescription">Support for an urgent expense, with a 30-day term and one repayment installment.</p>
+              <ul class="service-tags"><li data-i18n="terms.30days">30 days</li><li data-i18n="terms.noGuarantor">No guarantor</li></ul>
+            </article>
+            <article class="service-card">
+              <div class="service-icon service-icon-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m3.5 10 8.5-6 8.5 6M5.5 9v10h13V9M9 19v-6h6v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="service-kicker" data-i18n="services.mazikoKicker">PERSONAL DEVELOPMENT</span>
+              <h3 data-i18n="loan.mazikoLoan">Maziko loan</h3>
+              <p data-i18n="services.mazikoDescription">Personal development and asset financing for individuals and community groups.</p>
+              <ul class="service-tags"><li data-i18n="terms.3months">3 months</li><li data-i18n="terms.guarantorRequired">Guarantor required</li></ul>
+            </article>
+            <article class="service-card">
+              <div class="service-icon service-icon-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 20V9l8-5 8 5v11M8 20v-7h8v7M3 20h18M9 9h.01M15 9h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="service-kicker" data-i18n="services.businessKicker">BUSINESS &amp; WORKING CAPITAL</span>
+              <h3 data-i18n="loan.businessLoan">Business loan</h3>
+              <p data-i18n="services.businessDescription">Working capital and stock expansion for entrepreneurs and trade groups.</p>
+              <ul class="service-tags"><li data-i18n="terms.3months">3 months</li><li data-i18n="terms.guarantorRequired">Guarantor required</li></ul>
+            </article>
+          </div>
+          <p class="service-footnote" data-i18n="services.footnote">Maziko and Business loans are repaid in three installments over 90 days. Group products have additional guarantor requirements.</p>
+        </div>
+      </section>
+
+      <section class="section fees-section" id="fees">
+        <div class="container fees-layout">
+          <div class="fees-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="fees.kicker">Clear terms matter</span></p>
+            <h2 data-i18n="fees.title">Understand the full cost before you agree.</h2>
+            <p data-i18n="fees.intro">
+              Your interest rate is set for your application. Ask the Nthambi team
+              to review the total repayment amount and each due date with you.
+            </p>
+            <a class="text-link" href="#loan-calculator"><span data-i18n="hero.estimate">Estimate a repayment</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="fees-card">
+            <div class="fee-row">
+              <span class="fee-icon" aria-hidden="true">%</span>
+              <div><h3 data-i18n="fees.rateTitle">Application-specific rate</h3><p data-i18n="fees.rateText">Rates are confirmed for each loan. No sample rate on this page is presented as an offer.</p></div>
+            </div>
+            <div class="fee-row">
+              <span class="fee-icon fee-icon-orange" aria-hidden="true">!</span>
+              <div><h3 data-i18n="fees.lateTitle">Late payment policy</h3><p data-i18n="fees.lateText">A 10% penalty applies after the due date under the current loan policy. Check your agreement for how it applies to your loan.</p></div>
+            </div>
+            <div class="fee-row">
+              <span class="fee-icon fee-icon-purple" aria-hidden="true">✓</span>
+              <div><h3 data-i18n="fees.reviewTitle">Review before accepting</h3><p data-i18n="fees.reviewText">Confirm the rate, any fees, the installment schedule, and the full amount due with your Nthambi representative.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="questions">
+        <div class="container faq-layout">
+          <div class="faq-heading">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="faq.kicker">Good to know</span></p>
+            <h2 data-i18n="faq.title">Questions, answered.</h2>
+            <p data-i18n="faq.intro">If anything is unclear, ask the Nthambi team before agreeing to a loan.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary data-i18n="faq.rateQuestion">Are interest rates the same for every loan?</summary>
+              <p data-i18n="faq.rateAnswer">No. The rate is set for each application. Ask the team to show you the rate, fees, installment amounts, and full repayment amount in your agreement.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.guarantorQuestion">Do I need a guarantor?</summary>
+              <p data-i18n="faq.guarantorAnswer">A guarantor is not required for the 30-day Emergency loan. Maziko and Business loans require a guarantor; group products also have group-guarantor requirements.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.scheduleQuestion">How are repayments scheduled?</summary>
+              <p data-i18n="faq.scheduleAnswer">Emergency loans are due within 30 days. Maziko and Business loans are scheduled over 3 months in 3 installments. Confirm the exact dates and amounts in your agreement.</p>
+            </details>
+            <details>
+              <summary data-i18n="faq.lateQuestion">What happens if a payment is late?</summary>
+              <p data-i18n="faq.lateAnswer">The current loan policy applies a 10% penalty after the due date. Review your signed agreement and speak with the Nthambi team if you may have difficulty paying on time.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta">
+        <div class="container closing-inner">
+          <div>
+            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-i18n="closing.kicker">Take the next step</span></p>
+            <h2 data-i18n="closing.title">Choose a plan with confidence.</h2>
+            <p data-i18n="closing.description">Explore the options and review your terms with the Nthambi team.</p>
+          </div>
+          <a class="button button-light" href="#services"><span data-i18n="nav.exploreLoans">Explore loan options</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <a class="brand footer-brand" href="#home" aria-label="Nthambi Microcredit home" data-i18n-aria="brand.home">
+          <img src="assets/brand-mark.svg" width="36" height="36" alt="">
+          <span class="brand-copy">
+            <span class="brand-name">Nthambi</span>
+            <span class="brand-subtitle">Microcredit</span>
+          </span>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">Your Financial Backup</p>
+        <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="footer.navigation">
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#fees" data-i18n="footer.fees">Fees &amp; terms</a>
+          <a href="#questions" data-i18n="footer.faq">FAQs</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p>© <span data-current-year>2026</span> <span data-i18n="footer.copyright">Nthambi Microcredit. All rights reserved.</span></p>
+        <p data-i18n="footer.disclaimer">Confirm final loan terms with the Nthambi team before accepting.</p>
+      </div>
+    </footer>
+    <button
+      class="language-float"
+      type="button"
+      data-language-toggle
+      aria-label="Change language to Chichewa"
+      title="Change language to Chichewa"
+    >
+      <span aria-hidden="true">文</span>
+      <span data-language-label>Chichewa</span>
+    </button>
+  </body>
+</html>
