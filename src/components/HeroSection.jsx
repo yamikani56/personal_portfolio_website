@@ -7,6 +7,8 @@ import {
   MapPin,
 } from "lucide-react";
 
+const LEARNING_START_YEAR = 2023;
+
 export default function HeroSection() {
   const [isCvRequestOpen, setIsCvRequestOpen] = useState(false);
   const [cvEmail, setCvEmail] = useState("");
@@ -14,6 +16,7 @@ export default function HeroSection() {
   const [isCvDownloading, setIsCvDownloading] = useState(false);
   const [cvDownloadError, setCvDownloadError] = useState("");
   const [cvDownloadSuccess, setCvDownloadSuccess] = useState("");
+  const yearsLearning = new Date().getFullYear() - LEARNING_START_YEAR;
 
   const requestCvDownload = async (event) => {
     event.preventDefault();
@@ -184,7 +187,9 @@ export default function HeroSection() {
 
         <div className="hero-enter hero-enter-5 mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
           <div>
-            <p className="text-2xl font-semibold text-lime-400">3+</p>
+            <p className="text-2xl font-semibold text-lime-400">
+              {yearsLearning}+
+            </p>
             <p className="mt-1 text-sm text-white/50">Years learning</p>
           </div>
 
