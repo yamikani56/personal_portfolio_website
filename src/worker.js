@@ -1,5 +1,6 @@
-const CV_OBJECT_KEY = "Yamikani-Mnenula-CV.pdf";
+const PRIVATE_CV_PATH = "/Yamikani-Mnenula-CV.pdf";
 const CV_REQUEST_PATH = "/api/cv-request";
+const CV_DOWNLOAD_PATH = "/api/cv-download";
 const MAX_REQUEST_BODY_LENGTH = 1024;
 
 const jsonResponse = (body, status = 200) =>
@@ -11,21 +12,7 @@ const jsonResponse = (body, status = 200) =>
     },
   });
 
-const toBase64 = (buffer) => {
-  const bytes = new Uint8Array(buffer);
-  const chunkSize = 0x8000;
-  let binary = "";
-
-  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
-    binary += String.fromCharCode(
-      ...bytes.subarray(offset, offset + chunkSize),
-    );
-  }
-
-  return btoa(binary);
-};
-
-export async function handleCvRequest(request, env) {
+export async function handleCvDownload(request, env) {
   if (request.method !== "POST") {
     return jsonResponse({ error: "Use POST to request the CV." }, 405);
   }
@@ -58,18 +45,27 @@ export async function handleCvRequest(request, env) {
     return jsonResponse({ error: "The request body is invalid." }, 400);
   }
 
-  const email =
-    typeof body?.email === "string" ? body.email.trim() : "";
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
   if (
     email.length > 254 ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   ) {
     return jsonResponse({ error: "Enter a valid email address." }, 400);
   }
-
-  if (!env.BREVO_API_KEY || !env.BREVO_SENDER_EMAIL) {
+  if (body?.consent !== true) {
     return jsonResponse(
-      { error: "CV email delivery is not configured yet." },
+      { error: "Consent is required to record this CV request." },
+      400,
+    );
+  }
+
+  if (
+    !env.SUPABASE_URL ||
+    !env.SUPABASE_SERVICE_ROLE_KEY ||
+    !env.CV_BUCKET
+  ) {
+    return jsonResponse(
+      { error: "CV downloads are not configured yet." },
       503,
     );
   }
@@ -85,7 +81,7 @@ export async function handleCvRequest(request, env) {
 
   let cvObject;
   try {
-    cvObject = await env.CV_BUCKET.get(CV_OBJECT_KEY);
+    cvObject = await env.CV_BUCKET.get("Yamikani-Mnenula-CV.pdf");
   } catch (error) {
     console.error("Could not load the private CV from R2.", error);
     return jsonResponse(
@@ -108,80 +104,63 @@ export async function handleCvRequest(request, env) {
     );
   }
 
-  let cvAttachment;
+  let trackingResponse;
   try {
-    cvAttachment = toBase64(await cvObject.arrayBuffer());
-  } catch (error) {
-    console.error("Could not read the private CV from R2.", error);
-    return jsonResponse(
-      { error: "The CV could not be loaded. Please try again later." },
-      500,
-    );
-  }
-
-  let brevoResponse;
-  try {
-    brevoResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: {
-        accept: "application/json",
-        "api-key": env.BREVO_API_KEY,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        sender: {
-          name: env.BREVO_SENDER_NAME || "Yamikani Mnenula",
-          email: env.BREVO_SENDER_EMAIL,
+    trackingResponse = await fetch(
+      `${env.SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/cv_downloads`,
+      {
+        method: "POST",
+        headers: {
+          apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
         },
-        to: [{ email }],
-        subject: "Yamikani Mnenula's CV",
-        textContent:
-          "Hello,\n\nThank you for your interest in my CV. I have attached it to this email.\n\nBest regards,\nYamikani Mnenula",
-        attachment: [
-          {
-            name: "Yamikani-Mnenula-CV.pdf",
-            content: cvAttachment,
-          },
-        ],
-      }),
-    });
+        body: JSON.stringify({ email }),
+      },
+    );
   } catch (error) {
-    console.error("Could not reach the Brevo API.", error);
+    console.error("Could not reach Supabase to record the CV request.", error);
     return jsonResponse(
-      { error: "The CV email service is temporarily unavailable." },
+      { error: "The CV request could not be recorded. Please try again later." },
       502,
     );
   }
 
-  if (!brevoResponse.ok) {
-    const errorDetails = await brevoResponse.text();
+  if (!trackingResponse.ok) {
     console.error(
-      "Brevo rejected the CV email request.",
-      brevoResponse.status,
-      errorDetails,
+      "Supabase rejected the CV request record.",
+      trackingResponse.status,
     );
     return jsonResponse(
-      { error: "Brevo could not send the CV. Please try again later." },
+      { error: "The CV request could not be recorded. Please try again later." },
       502,
     );
   }
 
-  return jsonResponse({ success: true });
+  return new Response(cvObject.body, {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": 'attachment; filename="Yamikani-Mnenula-CV.pdf"',
+      "Cache-Control": "private, no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
 }
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
 
-    if (pathname === `/${CV_OBJECT_KEY}`) {
+    if (pathname === PRIVATE_CV_PATH || pathname === CV_REQUEST_PATH) {
       return new Response("Not found.", {
         status: 404,
         headers: { "Content-Type": "text/plain; charset=utf-8" },
       });
     }
 
-    if (pathname === CV_REQUEST_PATH) {
-      return handleCvRequest(request, env);
+    if (pathname === CV_DOWNLOAD_PATH) {
+      return handleCvDownload(request, env);
     }
 
     return env.ASSETS.fetch(request);

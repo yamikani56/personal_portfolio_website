@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:worker": "npm run build && wrangler dev",
+    "dev:worker": "wrangler dev",
     "build": "vite build",
     "postbuild": "node scripts/remove-private-assets-from-build.js",
     "lint": "eslint .",
+    "test": "vitest run",
     "preview": "vite preview"
   },
   "dependencies": {

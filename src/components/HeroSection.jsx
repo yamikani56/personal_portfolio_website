@@ -1,51 +1,57 @@
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  FileText,
-  Mail,
-  MapPin,
-  Send,
-} from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
 
 export default function HeroSection() {
-  const [isCvFormOpen, setIsCvFormOpen] = useState(false);
-  const [isCvSending, setIsCvSending] = useState(false);
-  const [cvRequestError, setCvRequestError] = useState("");
-  const [cvRequestSuccess, setCvRequestSuccess] = useState("");
+  const [isCvRequestOpen, setIsCvRequestOpen] = useState(false);
+  const [cvEmail, setCvEmail] = useState("");
+  const [hasCvConsent, setHasCvConsent] = useState(false);
+  const [isCvDownloading, setIsCvDownloading] = useState(false);
+  const [cvDownloadError, setCvDownloadError] = useState("");
+  const [cvDownloadSuccess, setCvDownloadSuccess] = useState("");
 
-  const handleCvRequest = async (event) => {
+  const requestCvDownload = async (event) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const email = String(formData.get("email") ?? "").trim();
-
-    setCvRequestError("");
-    setCvRequestSuccess("");
-    setIsCvSending(true);
+    setIsCvDownloading(true);
+    setCvDownloadError("");
+    setCvDownloadSuccess("");
 
     try {
-      const response = await fetch("/api/cv-request", {
+      const response = await fetch("/api/cv-download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          email: cvEmail.trim(),
+          consent: hasCvConsent,
+        }),
       });
-      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "The CV email could not be sent.");
+        const result = await response.json();
+        throw new Error(result.error || "The CV download could not be started.");
       }
 
-      setCvRequestSuccess("Your CV has been sent to your email.");
-      form.reset();
+      const cvFile = await response.blob();
+      const downloadUrl = URL.createObjectURL(cvFile);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = downloadUrl;
+      downloadLink.download = "Yamikani-Mnenula-CV.pdf";
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      setCvEmail("");
+      setHasCvConsent(false);
+      setCvDownloadSuccess(
+        "Your request was recorded and the CV download has started.",
+      );
     } catch (error) {
-      setCvRequestError(
+      setCvDownloadError(
         error instanceof Error
           ? error.message
-          : "The CV email could not be sent due to an unexpected error.",
+          : "The CV download could not be started. Please try again.",
       );
     } finally {
-      setIsCvSending(false);
+      setIsCvDownloading(false);
     }
   };
 
@@ -88,13 +94,9 @@ export default function HeroSection() {
           </a>
           <button
             type="button"
-            aria-expanded={isCvFormOpen}
-            aria-controls="cv-request-form"
-            onClick={() => {
-              setIsCvFormOpen((open) => !open);
-              setCvRequestError("");
-              setCvRequestSuccess("");
-            }}
+            aria-expanded={isCvRequestOpen}
+            aria-controls="cv-request-info"
+            onClick={() => setIsCvRequestOpen((open) => !open)}
             className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-medium text-white transition hover:border-lime-400/50 hover:bg-lime-400/10 hover:text-lime-300"
           >
             Request my CV
@@ -102,64 +104,61 @@ export default function HeroSection() {
           </button>
         </div>
 
-        {isCvFormOpen && (
+        {isCvRequestOpen && (
           <form
-            id="cv-request-form"
-            onSubmit={handleCvRequest}
+            id="cv-request-info"
+            onSubmit={requestCvDownload}
             className="mt-5 max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-5"
           >
             <label
               htmlFor="cv-request-email"
               className="block text-sm font-medium text-white/80"
             >
-              Email address
+              Your email address
             </label>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <input
+              id="cv-request-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={254}
+              value={cvEmail}
+              onChange={(event) => setCvEmail(event.target.value)}
+              placeholder="you@example.com"
+              className="mt-2 w-full rounded-full border border-white/15 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-lime-400/50"
+            />
+            <label className="mt-4 flex items-start gap-3 text-xs leading-5 text-white/55">
               <input
-                id="cv-request-email"
-                name="email"
-                type="email"
-                autoComplete="email"
+                type="checkbox"
                 required
-                maxLength={254}
-                placeholder="you@example.com"
-                className="min-w-0 flex-1 rounded-full border border-white/15 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-lime-400/50"
+                checked={hasCvConsent}
+                onChange={(event) => setHasCvConsent(event.target.checked)}
+                className="mt-1 accent-lime-400"
               />
-              <button
-                type="submit"
-                disabled={isCvSending}
-                aria-busy={isCvSending}
-                className={`cv-send-button inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-medium text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-70 ${
-                  isCvSending ? "is-sending" : ""
-                } ${cvRequestSuccess ? "is-sent" : ""}`}
-              >
-                <span className="cv-send-button__plane" aria-hidden="true">
-                  <Send size={16} />
-                </span>
-                <span className="cv-send-button__label" aria-live="polite">
-                  {isCvSending
-                    ? "Sending..."
-                    : cvRequestSuccess
-                      ? "Sent!"
-                      : "Email me the CV"}
-                </span>
-                <span className="cv-send-button__check" aria-hidden="true">
-                  <Check size={16} />
-                </span>
-              </button>
-            </div>
-            <p className="mt-3 text-xs leading-5 text-white/45">
-              Your email is sent to Brevo to deliver the CV; this website
-              doesn’t save it in its database.
-            </p>
-            {cvRequestError && (
+              <span>
+                I understand my email address and request time will be recorded
+                to manage CV access. My email address is not independently
+                verified.
+              </span>
+            </label>
+            <button
+              type="submit"
+              disabled={isCvDownloading}
+              aria-busy={isCvDownloading}
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-medium text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-70"
+            >
+              <ArrowDownToLine size={16} aria-hidden="true" />
+              {isCvDownloading ? "Preparing your CV..." : "Request & download CV"}
+            </button>
+            {cvDownloadError && (
               <p className="mt-3 text-sm text-rose-300" role="alert">
-                {cvRequestError}
+                {cvDownloadError}
               </p>
             )}
-            {cvRequestSuccess && (
+            {cvDownloadSuccess && (
               <p className="mt-3 text-sm text-lime-300" role="status">
-                {cvRequestSuccess}
+                {cvDownloadSuccess}
               </p>
             )}
           </form>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import AboutSection from "./components/AboutSection.jsx";
 import CodeShowcase from "./components/CodeShowcase.jsx";
 import ContactSection from "./components/ContactSection.jsx";
+import CvAdminPortal from "./components/CvAdminPortal.jsx";
 import FeedbackSection from "./components/FeedbackSection.jsx";
 import HeroSection from "./components/HeroSection.jsx";
 import ProjectsSection from "./components/ProjectsSection.jsx";
@@ -41,6 +42,10 @@ function App() {
 
     return () => observer.disconnect();
   }, []);
+
+  if (window.location.pathname === "/cv-admin") {
+    return <CvAdminPortal />;
+  }
 
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#050806] text-white">
