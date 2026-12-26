@@ -86,6 +86,9 @@ export default function SiteHeader() {
               {label}
             </a>
           ))}
+          <a href="/cv-admin" onClick={() => setIsMenuOpen(false)}>
+            CV Portal
+          </a>
           <a
             onClick={() => setIsMenuOpen(false)}
             href="#contacts"
