@@ -82,7 +82,9 @@ export default function HeroSection() {
 
         <h1 className="hero-enter hero-enter-2 text-5xl font-semibold leading-tight tracking-tight sm:text-6xl">
           Building digital
-          <span className="block text-lime-400">experiences that matter.</span>
+          <span className="block text-lime-400">
+            experiences & solutions that matter.
+          </span>
         </h1>
 
         <p className="hero-enter hero-enter-3 mt-6 max-w-xl leading-7 text-white/60">
