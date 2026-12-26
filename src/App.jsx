@@ -5,7 +5,6 @@ import ContactSection from "./components/ContactSection.jsx";
 import CvAdminPortal from "./components/CvAdminPortal.jsx";
 import FeedbackSection from "./components/FeedbackSection.jsx";
 import HeroSection from "./components/HeroSection.jsx";
-import MusicSection from "./components/MusicSection.jsx";
 import ProjectsSection from "./components/ProjectsSection.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
@@ -58,7 +57,6 @@ function App() {
       <CodeShowcase isVisible={isCodeVisible} />
       <SkillsSection />
       <ProjectsSection />
-      <MusicSection />
       <ContactSection />
       <FeedbackSection />
       <SiteFooter />

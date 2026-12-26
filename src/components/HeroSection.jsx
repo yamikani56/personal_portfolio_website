@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { ArrowDownToLine, ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  FileText,
+  Mail,
+  MapPin,
+} from "lucide-react";
 
 export default function HeroSection() {
   const [isCvRequestOpen, setIsCvRequestOpen] = useState(false);
@@ -27,7 +33,9 @@ export default function HeroSection() {
 
       if (!response.ok) {
         const result = await response.json();
-        throw new Error(result.error || "The CV download could not be started.");
+        throw new Error(
+          result.error || "The CV download could not be started.",
+        );
       }
 
       const cvFile = await response.blob();
@@ -74,14 +82,12 @@ export default function HeroSection() {
 
         <h1 className="hero-enter hero-enter-2 text-5xl font-semibold leading-tight tracking-tight sm:text-6xl">
           Building digital
-          <span className="block text-lime-400">
-            experiences that matter.
-          </span>
+          <span className="block text-lime-400">experiences that matter.</span>
         </h1>
 
         <p className="hero-enter hero-enter-3 mt-6 max-w-xl leading-7 text-white/60">
-          I'm a software & full-stack web developer who turns ideas into
-          thoughtful, accessible, and responsive websites.
+          I'm a software & full stack developer who turns ideas into thoughtful,
+          accessible, responsive websites & software (desktop and mobile).
         </p>
 
         <div className="hero-enter hero-enter-4 mt-8 flex flex-wrap gap-3">
@@ -149,7 +155,9 @@ export default function HeroSection() {
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-lime-400 px-5 py-3 text-sm font-medium text-black transition hover:bg-lime-300 disabled:cursor-wait disabled:opacity-70"
             >
               <ArrowDownToLine size={16} aria-hidden="true" />
-              {isCvDownloading ? "Preparing your CV..." : "Request & download CV"}
+              {isCvDownloading
+                ? "Preparing your CV..."
+                : "Request & download CV"}
             </button>
             {cvDownloadError && (
               <p className="mt-3 text-sm text-rose-300" role="alert">

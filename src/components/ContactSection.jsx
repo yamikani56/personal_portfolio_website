@@ -17,8 +17,8 @@ export default function ContactSection() {
           </span>
         </h2>
         <p className="mx-auto mt-5 max-w-xl leading-7 text-white/60">
-          I’m open to learning opportunities, collaborations, and projects where
-          I can contribute and grow.
+          I’m open to opportunities, collaborations, and projects where I can
+          contribute and grow.
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">

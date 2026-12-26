@@ -450,6 +450,9 @@
 }
 
 .code-card {
+  display: flex;
+  height: 32rem;
+  flex-direction: column;
   animation: code-card-float 5s ease-in-out infinite;
 }
 
@@ -460,9 +463,11 @@
 }
 
 .animated-code {
-  min-height: 278px;
+  min-height: 0;
+  flex: 1;
   margin: 0;
-  overflow: hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   background: transparent !important;
   font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   tab-size: 2;
